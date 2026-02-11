@@ -20,7 +20,7 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - `python3 -m venv .venv`
    - `source .venv/bin/activate`
 3. Configure environment variables:
-   - Copy `.env.example` to `.env` and set `GEMINI_API_KEY`.
+   - You will need to create your own `.env` file in your root folder (same level with `.env.example`). Then copy `.env.example` to your`.env`.
    - (Optional) Create `frontend/.env.local` with `NEXT_PUBLIC_BACKEND_URL` (defaults to `http://localhost:8000`).
 4. Install backend dependencies:
    - `python3 -m pip install -r backend/requirements.txt`
