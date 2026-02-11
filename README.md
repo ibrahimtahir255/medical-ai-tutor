@@ -30,18 +30,10 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - `npm install --prefix frontend`
 
 ### Run the app
-1. Start the backend API:
+1. Start the backend API in your terminal:
    - `uvicorn backend.main:app --reload`
-2. Start the frontend dev server (in a new terminal):
+2. Open a new terminal. Start the frontend dev server:
    - `npm run dev --prefix frontend`
-3. Open the app:
-   - `http://localhost:3000`
+3. From the local host link in the output after you run command 2, you can open the app:
+   - `http://localhost:3000` (just click this link is fine too, as long as you ran both backend and frontend)
 
-## API
-- `POST /chat` → `{ session_id, message }`
-- `POST /feedback` → `{ session_id, message_id, rating, notes }`
-- `GET /messages?session_id=...`
-
-## Notes
-- If retrieval finds no relevant chunks, the assistant responds with general coaching and the note "No source found in library".
-- When sources are used, the assistant may cite only the topic (section) name.
