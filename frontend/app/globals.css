@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Space+Grotesk:wght@400;600&display=swap');
+
+:root {
+  --ink: #1c2430;
+  --muted: #51606f;
+  --accent: #0f6b6b;
+  --accent-2: #f4a261;
+  --bg: #f3f5f0;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at top left, #fff6ea, #f3f5f0 45%, #e9f3f5 100%);
+  color: var(--ink);
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px 64px;
+}
+
+.container {
+  width: min(1180px, 100%);
+  min-height: 720px;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(15, 30, 45, 0.12);
+}
+
+h1 {
+  font-family: "Source Serif 4", serif;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  margin: 0 0 8px;
+}
+
+p.lead {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.6fr;
+  gap: 24px;
+}
+
+.card {
+  background: #f8fbfb;
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid #e1eaec;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  border-radius: 12px;
+  border: 1px solid #d5dfe5;
+  padding: 14px;
+  font-size: 1rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+button {
+  margin-top: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(15, 107, 107, 0.2);
+}
+
+.response {
+  /* Let the Markdown renderer handle line breaks so we don't double-space */
+  white-space: normal;
+  line-height: 1.6;
+  font-size: 0.98rem;
+  min-height: 320px;
+}
+
+.response p {
+  /* Slightly tighter spacing between paragraphs for compactness */
+  margin: 0 0 0.4em;
+}
+
+.response h1,
+.response h2,
+.response h3 {
+  margin: 0.6em 0 0.4em;
+  font-size: 1rem;
+}
+
+.response ul,
+.response ol {
+  margin: 0 0 0.6em 1.2em;
+  padding: 0;
+}
+
+.response li {
+  margin: 0.2em 0;
+}
+
+.response p:last-child,
+.response ul:last-child,
+.response ol:last-child {
+  margin-bottom: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecf6f6;
+  color: var(--accent);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
