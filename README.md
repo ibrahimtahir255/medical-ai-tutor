@@ -35,9 +35,44 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - `npm install --prefix frontend`
 
 ### Run the app
-1. Start the backend API in your terminal:
-   - `uvicorn backend.main:app --reload`
-2. Open a new terminal. Start the frontend dev server:
-   - `npm run dev --prefix frontend`
-3. From the local host link in the output after you run command 2, you can open the app:
-   - `http://localhost:3000` (just click this link is fine too, as long as you ran both backend and frontend)
+#### Option A — start backend and frontend separately
+
+1. Start the backend API:
+   ```bash
+   uvicorn backend.main:app --reload
+   ```
+
+2. In a second terminal, start the frontend dev server:
+   ```bash
+   npm run dev --prefix frontend
+   ```
+
+3. Open the app at:
+   ```text
+   http://localhost:3000
+   ```
+
+#### Option B — one-command start (recommended for development)
+
+This repository includes a small launcher script `start.sh` that:
+- activates a local virtualenv if present (`.venv` or `venv`),
+- starts the backend (`uvicorn backend.main:app --reload`) in the background, and
+- runs the Next.js dev server in the foreground.
+
+1. Make the script executable (one-time):
+   ```bash
+   chmod +x ./start.sh
+   ```
+
+2. Start the full stack with one command:
+   ```bash
+   ./start.sh
+   ```
+
+Notes:
+- If you haven't installed Python packages, activate your venv and run `pip install -r backend/requirements.txt` before using `./start.sh`.
+- Stop the app with Ctrl+C; the `start.sh` script will terminate the backend process it started.
+
+---
+
+If you want a single `npm` script to do this (so you can run `npm run dev` from the repo root), tell me and I can add a lightweight wrapper in `package.json` that calls `./start.sh`.
