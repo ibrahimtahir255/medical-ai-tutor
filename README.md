@@ -11,9 +11,9 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
 ## Quick Start
 ### First-time setup (detailed)
 0. (Optional) Install a coding assistant (choose as many as you'd use):
-   - Codex CLI (OpenAI):
-   - Claude Code (Anthropic):
-   - GitHub Copilot:
+   - Codex CLI (OpenAI)
+   - Claude Code (Anthropic)
+   - GitHub Copilot
    Install them from the Extensions tab in VS Code and sign in to use.
 1. Install prerequisites:
    - If you don't have `npm`, install Node.js from the official site and follow the installer:
@@ -22,8 +22,26 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
        - `curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -`
        - `sudo apt-get install -y nodejs`
 2. Create a virtual environment (recommended):
-   - `python3 -m venv .venv`
-   - `source .venv/bin/activate`
+
+macOS / Linux (bash / zsh):
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Windows PowerShell:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Windows Command Prompt (cmd.exe):
+```cmd
+python -m venv .venv
+.\.venv\Scripts\activate.bat
+```
+
+If your system uses `python` instead of `python3`, substitute `python` for `python3` above.
 3. Configure environment variables:
    - You will need to create your own `.env` file in your root folder (same level with `.env.example`). Then copy `.env.example` to your`.env`.
    - (Optional) Create `frontend/.env.local` with `NEXT_PUBLIC_BACKEND_URL` (defaults to `http://localhost:8000`).
