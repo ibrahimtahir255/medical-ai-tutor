@@ -10,6 +10,11 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
 
 ## Quick Start
 ### First-time setup (detailed)
+0. (Optional) Install a coding assistant (choose as many as you'd use):
+   - Codex CLI (OpenAI):
+   - Claude Code (Anthropic):
+   - GitHub Copilot:
+   Install them from the Extensions tab in VS Code and sign in to use.
 1. Install prerequisites:
    - If you don't have `npm`, install Node.js from the official site and follow the installer:
      - macOS/Windows: download the LTS installer from `https://nodejs.org`
@@ -36,4 +41,3 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - `npm run dev --prefix frontend`
 3. From the local host link in the output after you run command 2, you can open the app:
    - `http://localhost:3000` (just click this link is fine too, as long as you ran both backend and frontend)
-
