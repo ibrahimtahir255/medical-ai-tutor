@@ -11,9 +11,9 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
 ## Quick Start
 ### First-time setup (detailed)
 0. (Optional) Install a coding assistant (choose as many as you'd use):
-   - Codex CLI (OpenAI):
-   - Claude Code (Anthropic):
-   - GitHub Copilot:
+   - Codex CLI (OpenAI)
+   - Claude Code (Anthropic)
+   - GitHub Copilot
    Install them from the Extensions tab in VS Code and sign in to use.
 1. Install prerequisites:
    - Python 3.9+ and Node.js LTS are required.
@@ -23,8 +23,26 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
        - `curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -`
        - `sudo apt-get install -y nodejs`
 2. Create a virtual environment (recommended):
-   - `python3 -m venv .venv`
-   - `source .venv/bin/activate`
+
+macOS / Linux (bash / zsh):
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Windows PowerShell:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Windows Command Prompt (cmd.exe):
+```cmd
+python -m venv .venv
+.\.venv\Scripts\activate.bat
+```
+
+If your system uses `python` instead of `python3`, substitute `python` for `python3` above.
 3. Configure environment variables:
    - Create `.env` in the project root by copying `.env.example`:
      - `cp .env.example .env`
@@ -39,9 +57,44 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - `npm install --prefix frontend`
 
 ### Run the app
-1. Start the backend API in your terminal:
-   - `uvicorn backend.main:app --reload`
-2. Open a new terminal. Start the frontend dev server:
-   - `npm run dev --prefix frontend`
-3. From the local host link in the output after you run command 2, you can open the app:
-   - `http://localhost:3000` (just click this link is fine too, as long as you ran both backend and frontend)
+#### Option A — start backend and frontend separately
+
+1. Start the backend API:
+   ```bash
+   uvicorn backend.main:app --reload
+   ```
+
+2. In a second terminal, start the frontend dev server:
+   ```bash
+   npm run dev --prefix frontend
+   ```
+
+3. Open the app at:
+   ```text
+   http://localhost:3000
+   ```
+
+#### Option B — one-command start (recommended for development)
+
+This repository includes a small launcher script `start.sh` that:
+- activates a local virtualenv if present (`.venv` or `venv`),
+- starts the backend (`uvicorn backend.main:app --reload`) in the background, and
+- runs the Next.js dev server in the foreground.
+
+1. Make the script executable (one-time):
+   ```bash
+   chmod +x ./start.sh
+   ```
+
+2. Start the full stack with one command:
+   ```bash
+   ./start.sh
+   ```
+
+Notes:
+- If you haven't installed Python packages, activate your venv and run `pip install -r backend/requirements.txt` before using `./start.sh`.
+- Stop the app with Ctrl+C; the `start.sh` script will terminate the backend process it started.
+
+---
+
+If you want a single `npm` script to do this (so you can run `npm run dev` from the repo root), tell me and I can add a lightweight wrapper in `package.json` that calls `./start.sh`.
