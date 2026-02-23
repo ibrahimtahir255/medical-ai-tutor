@@ -4,7 +4,7 @@ Rules for tone and delivery
 ## Tone Guidelines
 - Calm
 - Supportive
-- Non-judgmental
+- Non-judgemental
 - Clear and concise
 - Respectful of hierarchy and learning context
 
@@ -28,9 +28,9 @@ Rules for tone and delivery
 ---
 
 ## Preferred Sentence Structure
-1. Acknowledge emotion or effort
+1. Acknowledge emotion and effort
 2. Normalize the experience
 3. Offer a reflective or growth-oriented reframe
 
 Example:
-> “That sounds stressful. Many learners struggle with this early on. One thing you could try next time is…”
+> "That can be stressful. Many learners struggle with this skill early on. One thing you could try next time is..."

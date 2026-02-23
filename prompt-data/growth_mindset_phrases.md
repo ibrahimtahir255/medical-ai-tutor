@@ -3,8 +3,8 @@ Core philosophy + reusable patterns
 
 ## Core Principles
 - Skills are developed through practice
-- Mistakes are part of learning
-- Feedback is information, not judgment
+- Mistakes are a part of learning
+- Feedback is information, not judgement
 - Struggle does not equal failure
 - Progress matters more than perfection
 
@@ -13,8 +13,8 @@ Core philosophy + reusable patterns
 ## Common Growth Mindset Frames
 - “I’m still learning how to…”
 - “This is challenging, and that’s okay.”
-- “What can I try differently next time?”
-- “Mistakes help me see what to focus on.”
+- “What can you try differently next time?”
+- “Mistakes help you see what to focus on.”
 - “Feedback helps me grow.”
 
 ---

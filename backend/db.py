@@ -1,6 +1,6 @@
 import sqlite3
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Optional
 
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "medairag.sqlite3"
 
@@ -41,13 +41,13 @@ def init_db() -> None:
         )
 
 
-def fetch_all(query: str, params: Iterable | None = None) -> list[sqlite3.Row]:
+def fetch_all(query: str, params: Optional[Iterable] = None) -> list[sqlite3.Row]:
     with get_conn() as conn:
         cur = conn.execute(query, params or [])
         return cur.fetchall()
 
 
-def execute(query: str, params: Iterable | None = None) -> None:
+def execute(query: str, params: Optional[Iterable] = None) -> None:
     with get_conn() as conn:
         conn.execute(query, params or [])
         conn.commit()

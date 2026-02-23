@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Literal
+from typing import Literal, Optional
 
 
 class ChatRequest(BaseModel):
@@ -10,15 +10,15 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     session_id: str
     reply: str
-    citations: list[str] = []
+    citations: list[str] = Field(default_factory=list)
     used_sources: bool = False
 
 
 class FeedbackRequest(BaseModel):
     session_id: str
     message_id: str
-    rating: int | None = Field(default=None, ge=1, le=5)
-    notes: str | None = None
+    rating: Optional[int] = Field(default=None, ge=1, le=5)
+    notes: Optional[str] = None
 
 
 class MessageItem(BaseModel):

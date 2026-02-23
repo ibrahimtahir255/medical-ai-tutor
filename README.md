@@ -16,6 +16,7 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - GitHub Copilot:
    Install them from the Extensions tab in VS Code and sign in to use.
 1. Install prerequisites:
+   - Python 3.9+ and Node.js LTS are required.
    - If you don't have `npm`, install Node.js from the official site and follow the installer:
      - macOS/Windows: download the LTS installer from `https://nodejs.org`
      - Linux (Ubuntu/Debian):
@@ -25,7 +26,10 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
    - `python3 -m venv .venv`
    - `source .venv/bin/activate`
 3. Configure environment variables:
-   - You will need to create your own `.env` file in your root folder (same level with `.env.example`). Then copy `.env.example` to your`.env`.
+   - Create `.env` in the project root by copying `.env.example`:
+     - `cp .env.example .env`
+   - Set a valid `GEMINI_API_KEY` in `.env` before running ingest/backend.
+   - If ingest fails due API key/quota/network, set `EMBEDDING_BACKEND=local` in `.env` to run with local embeddings.
    - (Optional) Create `frontend/.env.local` with `NEXT_PUBLIC_BACKEND_URL` (defaults to `http://localhost:8000`).
 4. Install backend dependencies:
    - `python3 -m pip install -r backend/requirements.txt`
