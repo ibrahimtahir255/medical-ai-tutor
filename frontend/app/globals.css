@@ -39,7 +39,7 @@ main {
 
 h1 {
   font-family: "Source Serif 4", serif;
-  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
   margin: 0 0 8px;
 }
 
@@ -144,7 +144,7 @@ button:hover:not(:disabled) {
   color: var(--accent);
   padding: 6px 10px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 

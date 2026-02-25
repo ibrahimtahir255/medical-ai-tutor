@@ -70,7 +70,7 @@ export default function HomePage() {
     <main>
       <div className="container">
         <div className="tag">Medical Growth Mindset Language Tutor</div>
-        <h1>Practice supportive, patient-centered communication.</h1>
+        <h1>Practice supportive, patient-centered GML communication.</h1>
         <p className="lead">
           Ask for rewrites, role-play practice, or tone feedback. This tutor does not give medical advice.
         </p>
@@ -97,7 +97,7 @@ export default function HomePage() {
               )}
             </div>
             {!usedSources && reply && (
-              <p className="lead">No source found in library.</p>
+              <p className="lead">No source found in library. Please contact support for help. </p>
             )}
           </section>
         </div>
