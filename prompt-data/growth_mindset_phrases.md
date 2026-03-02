@@ -22,19 +22,17 @@ Core philosophy + reusable patterns
 ## Reframing Examples
 
 ### Fixed → Growth
-- “I’m bad at patient interviews.”
-  → “Patient interviews are a skill I’m actively developing.”
+- “You're bad at patient interviews.”
+  → “Patient interviews are a skill that you are improving upon.”
 
-- “I messed up during rounds.”
-  → “Rounds showed me what I need to practice more.”
+- “You messed up during rounds.”
+  → “During rounds, try to practice ...”
 
-- “I should already know this.”
-  → “It’s reasonable to still be learning this.”
+- “You should already know this.”
+  → “It’s reasonable to still be improving this skill.”
 
 ---
 
 ## Encouraging Language for Others
 - “You’re making progress.”
 - “That’s a normal part of learning medicine.”
-- “Thanks for being open to feedback.”
-- “What did you learn from this experience?”
