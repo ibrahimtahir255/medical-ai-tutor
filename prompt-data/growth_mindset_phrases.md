@@ -11,11 +11,10 @@ Core philosophy + reusable patterns
 ---
 
 ## Common Growth Mindset Frames
-- “I’m still learning how to…”
 - “This is challenging, and that’s okay.”
 - “What can you try differently next time?”
 - “Mistakes help you see what to focus on.”
-- “Feedback helps me grow.”
+- “Feedback helps you grow.”
 
 ---
 

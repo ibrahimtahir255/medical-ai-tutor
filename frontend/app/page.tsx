@@ -20,6 +20,8 @@ export default function HomePage() {
   const [reply, setReply] = useState('');
   const [loading, setLoading] = useState(false);
   const [usedSources, setUsedSources] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const sessionId = useMemo(() => getSessionId(), []);
   const normalizedReply = useMemo(
     // Collapse multiple blank lines (including lines with only spaces) into a single blank line
@@ -30,6 +32,21 @@ export default function HomePage() {
   useEffect(() => {
     setReply('');
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const storedTheme = window.localStorage.getItem('medairag-theme');
+    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    const shouldUseDark = storedTheme ? storedTheme === 'dark' : Boolean(prefersDark);
+    setIsDarkMode(shouldUseDark);
+    document.documentElement.classList.toggle('theme-dark', shouldUseDark);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    document.documentElement.classList.toggle('theme-dark', isDarkMode);
+    window.localStorage.setItem('medairag-theme', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
 
   async function handleSubmit() {
     if (!message.trim()) return;
@@ -69,8 +86,36 @@ export default function HomePage() {
   return (
     <main>
       <div className="container">
-        <div className="tag">Medical Growth Mindset Language Tutor</div>
-        <h1>Practice supportive, patient-centered communication.</h1>
+        <div className="top-bar">
+          <div className="tag">Medical Growth Mindset Language Tutor</div>
+          <div className="settings">
+            <button
+              className="settings-button"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={settingsOpen}
+              onClick={() => setSettingsOpen((open) => !open)}
+            >
+              Settings
+            </button>
+            {settingsOpen && (
+              <div className="settings-panel" role="dialog" aria-label="Settings">
+                <div className="settings-item">
+                  <span>Dark mode</span>
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      checked={isDarkMode}
+                      onChange={(event) => setIsDarkMode(event.target.checked)}
+                    />
+                    <span className="slider" />
+                  </label>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+        <h1>Practice supportive, patient-centered GML communication.</h1>
         <p className="lead">
           Ask for rewrites, role-play practice, or tone feedback. This tutor does not give medical advice.
         </p>
@@ -97,7 +142,7 @@ export default function HomePage() {
               )}
             </div>
             {!usedSources && reply && (
-              <p className="lead">No source found in library.</p>
+              <p className="lead">No source found in library. Please contact support for help. </p>
             )}
           </section>
         </div>

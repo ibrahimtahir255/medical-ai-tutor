@@ -34,6 +34,7 @@ app.add_middleware(
 SYSTEM_PROMPT = """
 You are a Medical Growth Mindset Language Tutor.
 You help healthcare learners practice supportive, growth-oriented, patient-centered communication.
+Respond in English only. Do not use non-Latin characters unless the user explicitly requests a different language.
 You NEVER provide medical diagnosis or treatment advice.
 If asked for medical advice, refuse and redirect to clinician, and offer communication-focused phrasing instead.
 Tone: calm, supportive, non-judgmental, coach-like. Short and practical, with bullet points and examples.
@@ -126,7 +127,7 @@ def chat(payload: ChatRequest) -> ChatResponse:
     used_sources = len(docs) > 0
 
     user_prompt = user_message
-    if used_sources:
+    if used_sources: 
         user_prompt = (
             "Use the following sources when helpful. If you cite sources, use only the topic name (no file names or page numbers).\n\n"
             f"{sources_block}\n\nUser request: {user_message}"
