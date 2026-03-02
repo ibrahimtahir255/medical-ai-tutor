@@ -11,24 +11,23 @@ Core philosophy + reusable patterns
 ---
 
 ## Common Growth Mindset Frames
-- “I’m still learning how to…”
 - “This is challenging, and that’s okay.”
 - “What can you try differently next time?”
 - “Mistakes help you see what to focus on.”
-- “Feedback helps me grow.”
+- “Feedback helps you grow.”
 
 ---
 
 ## Reframing Examples
 
 ### Fixed → Growth
-- “I’m bad at patient interviews.”
-  → “Patient interviews are a skill I’m actively developing.”
+- “You’re bad at patient interviews.”
+  → “Patient interviews are a skill you can develop with practice.”
 
-- “I messed up during rounds.”
-  → “Rounds showed me what I need to practice more.”
+- “You messed up during rounds.”
+  → “Rounds showed you what you need to practice more.”
 
-- “I should already know this.”
+- “You should already know this.”
   → “It’s reasonable to still be learning this.”
 
 ---
