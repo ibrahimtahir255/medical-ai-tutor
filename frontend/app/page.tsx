@@ -15,11 +15,29 @@ function getSessionId() {
   return fresh;
 }
 
+// Adding Condense Response Mode
+function splitWhySection(markdown: string): { main: string; why: string } {
+  const text = markdown ?? '';
+  // Match common ways the model may format the heading.
+  const re = /(^|\n)\s*(#{1,6}\s*)?\**\s*why\s+these\s+work\s*\**\s*(\n|$)/i;
+  const match = re.exec(text);
+
+  if (!match || match.index == null) {
+    return { main: text.trim(), why: '' };
+  }
+
+  const start = match.index + (match[1] ? match[1].length : 0); // keep split clean
+  const main = text.slice(0, start).trim();
+  const why = text.slice(start).trim();
+  return { main, why };
+}
+
 export default function HomePage() {
   const [message, setMessage] = useState('');
   const [reply, setReply] = useState('');
   const [loading, setLoading] = useState(false);
   const [usedSources, setUsedSources] = useState(false);
+  const [showWhy, setShowWhy] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const sessionId = useMemo(() => getSessionId(), []);
@@ -27,6 +45,10 @@ export default function HomePage() {
     // Collapse multiple blank lines (including lines with only spaces) into a single blank line
     () => reply.replace(/(\r?\n\s*){2,}/g, '\n\n').trim(),
     [reply],
+  );
+  const { main: condensedReply, why: whySection } = useMemo(
+    () => splitWhySection(normalizedReply),
+    [normalizedReply],
   );
 
   useEffect(() => {
@@ -41,6 +63,11 @@ export default function HomePage() {
     setIsDarkMode(shouldUseDark);
     document.documentElement.classList.toggle('theme-dark', shouldUseDark);
   }, []);
+
+  useEffect(() => {
+    // Collapse the "Why these work" section whenever a new reply arrives.
+    setShowWhy(false);
+  }, [normalizedReply]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -135,12 +162,29 @@ export default function HomePage() {
           <section className="card">
             <label>Coach response</label>
             <div className="response">
-              {normalizedReply ? (
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{normalizedReply}</ReactMarkdown>
+              {condensedReply ? (
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{condensedReply}</ReactMarkdown>
               ) : (
                 'Responses will appear here.'
               )}
             </div>
+            {whySection && (
+              <div className="why-toggle">
+                <button
+                  type="button"
+                  className="secondary-button"
+                  aria-expanded={showWhy}
+                  onClick={() => setShowWhy((open) => !open)}
+                >
+                  {showWhy ? 'Hide why these work ▲' : 'Why these work ▼'}
+                </button>
+                {showWhy && (
+                  <div className="why-body">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{whySection}</ReactMarkdown>
+                  </div>
+                )}
+              </div>
+            )}
             {!usedSources && reply && (
               <p className="lead">No source found in library. Please contact support for help. </p>
             )}
