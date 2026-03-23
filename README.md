@@ -43,6 +43,7 @@ python -m venv .venv
 ```
 
 If your system uses `python` instead of `python3`, substitute `python` for `python3` above.
+
 3. Configure environment variables:
    - Create `.env` in the project root by copying `.env.example`:
      - `cp .env.example .env`
