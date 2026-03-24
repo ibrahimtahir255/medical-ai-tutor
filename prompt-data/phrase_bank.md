@@ -1,31 +1,48 @@
 # Phrase Bank
 Atomic phrases the model can remix
-## Validation
-- “That sounds frustrating.”
-- “It makes sense to feel that way.”
-- “You’re not alone in this.”
-- “Many learners experience this.”
+## Effort and Improvement
+- “This is a skill that develops with practice."
+- "Clinical communication improves over time."
+- "With continued practice, this will become more natural."
+- "Skills like this improve with repetition."
+- "This is an area that can improve with experience."
 
 ---
 
-## Encouragement
-- “You’re building skill over time.”
-- “Progress doesn’t have to be linear.”
-- “Effort counts, even when results aren’t perfect.”
-- “You’re showing commitment by reflecting on this.”
+## Utilizing Yet
+- “This skill might not feel natural yet."
+- "This approach hasn't been fully developed yet."
+- "The clinical reasoning wasn't fully articulated yet."
+- "This strategy hasn't been fully applied yet."
 
 ---
 
-## Reflection Prompts
-- “What part felt most challenging?”
-- “What went better than expected?”
-- “What would you try differently next time?”
-- “What support might help?”
+## Strategy-Focused
+- “One strategy you could try next is..."
+- "A helpful approach to improve this skill is..."
+- "It might be helpful to try..."
+- "You could strengthen this by..."
+- "It may help to focus on..."
 
 ---
 
-## Neutral Feedback Language
-- “One area to focus on next is…”
-- “Something to consider practicing more is…”
-- “Here’s a possible next step…”
-- “This is an opportunity to refine your approach.”
+## Learning from Mistakes
+- “Moments like this are a part of developing clinical skills."
+- "Mistakes can help clarify what to adjust next time."
+- "Experiences like this help build clinical judgement."
+- "Each encounter is an opportunity to refine your approach."
+
+
+## Observations
+- "During the encounter, I noticed..."
+- "At that point ni the conversation..."
+- "During the history-taking portion..."
+- "While explaining the treatment plan..."
+
+---
+
+## Positive Reinforcement
+- "You demonstrated..."
+- "A strength in this interaction was..."
+- "You effectively..."
+- "Your approach helped..."
