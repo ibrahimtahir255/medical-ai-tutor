@@ -11,8 +11,8 @@ Core philosophy + reusable patterns
 ---
 
 ## Common Growth Mindset Frames
-- “This is challenging, and that’s okay.”
-- “What can you try differently next time?”
+- “This can be a difficult skill to master, and that’s okay.”
+- “A good way to improve your technique would be to...”
 - “Mistakes help you see what to focus on.”
 - “Feedback helps you grow.”
 
