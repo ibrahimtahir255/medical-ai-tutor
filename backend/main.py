@@ -14,6 +14,8 @@ from backend.db import execute, fetch_all, init_db
 from backend.retrieval import retrieve
 from backend.schemas import ChatRequest, ChatResponse, FeedbackRequest, MessageItem
 
+CONVERSATION_HISTORY_LIMIT = 10  # last 5 exchanges (10 messages)
+
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(dotenv_path=ENV_PATH)
 
@@ -76,6 +78,26 @@ def _format_sources(docs: list[dict]) -> tuple[str, list[str]]:
         citations.append(label)
         lines.append(f"- {label}\n{doc.get('content','')}")
     return "\n\n".join(lines), citations
+
+
+def _get_conversation_history(session_id: str, exclude_id: str) -> list[dict]:
+    """Return the last N messages as Gemini-format history (complete user/model pairs only)."""
+    rows = fetch_all(
+        "SELECT role, content, created_at FROM messages WHERE session_id = ? AND id != ? ORDER BY created_at ASC",
+        [session_id, exclude_id],
+    )
+    # Keep only the last CONVERSATION_HISTORY_LIMIT messages
+    rows = rows[-CONVERSATION_HISTORY_LIMIT:]
+    history = [
+        {"role": "model" if row["role"] == "assistant" else "user", "parts": [row["content"]]}
+        for row in rows
+    ]
+    # Must start with user and end with model (complete exchanges only)
+    while history and history[0]["role"] != "user":
+        history.pop(0)
+    while history and history[-1]["role"] != "model":
+        history.pop()
+    return history
 
 
 def _get_client() -> None:
@@ -141,8 +163,10 @@ def chat(payload: ChatRequest) -> ChatResponse:
         model_name=model_name,
         system_instruction=SYSTEM_PROMPT,
     )
+    history = _get_conversation_history(session_id, user_message_id)
+    chat_session = model.start_chat(history=history)
     try:
-        response = model.generate_content(
+        response = chat_session.send_message(
             user_prompt,
             generation_config=genai.types.GenerationConfig(temperature=0.4),
         )
