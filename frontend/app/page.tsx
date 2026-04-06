@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -294,6 +295,9 @@ export default function HomePage() {
           <span className="chat-header-subtitle">
             Practice supportive, patient-centered GML communication.
           </span>
+          <Link href="/resources" className='resources-nav-link'>
+            Resources
+          </Link>
         </header>
 
         <div className="messages-thread">
