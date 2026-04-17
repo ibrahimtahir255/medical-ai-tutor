@@ -96,6 +96,26 @@ Notes:
 - If you haven't installed Python packages, activate your venv and run `pip install -r backend/requirements.txt` before using `./start.sh`.
 - Stop the app with Ctrl+C; the `start.sh` script will terminate the backend process it started.
 
+### Contributors
+- Donovan Coleman
+- Mikey Myro
+- Ellyn Ngo
+- Caroline Sheffet
+- Ibrahim Tahir
+- Kathryn Wrynn
+
+### Acknowledgements
+This project was developed in partnership with Geisinger Health System as part of a senior design collaboration with Computer Science students at Bucknell University. While Geisinger provided guidance and context for the project, all implementation and development were completed by the student team.
+
+This project also utilizes the following technologies:
+- FastAPI
+- Next.js
+- ChromaDB
+- Gemini
+
+### License
+All rights reserved. This code may not be used, copied, modified, or distributed without permission from the authors.
+
 ---
 
 If you want a single `npm` script to do this (so you can run `npm run dev` from the repo root), tell me and I can add a lightweight wrapper in `package.json` that calls `./start.sh`.
