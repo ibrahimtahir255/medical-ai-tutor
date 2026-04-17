@@ -1,4 +1,4 @@
-# Medical Growth Mindset Language Tutor
+# Medical Education AI Tutor
 
 A tutor-style chatbot for healthcare learners to practice growth-mindset language and patient-centered communication. It does **not** provide medical advice.
 
