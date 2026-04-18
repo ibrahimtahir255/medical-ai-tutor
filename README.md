@@ -3,7 +3,7 @@
 A tutor-style chatbot for healthcare learners to practice growth-mindset language and patient-centered communication. It does **not** provide medical advice.
 
 ### User Manual
-file:///Users/kathrynwrynn/Downloads/MedAI%20User%20Manual%20(3).pdf
+https://drive.google.com/file/d/1uJr-CW6Ro3g9UTmiqKzvtl-g2_fily-r/view?usp=sharing
 
 ## Structure
 - `backend/` FastAPI service with SQLite, ChromaDB retrieval, and Gemini LLM calls
