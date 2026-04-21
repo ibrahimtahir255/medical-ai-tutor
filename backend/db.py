@@ -16,6 +16,21 @@ def init_db() -> None:
     with get_conn() as conn:
         conn.executescript(
             """
+            CREATE TABLE IF NOT EXISTS users (
+                id TEXT PRIMARY KEY,
+                username TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS auth_tokens (
+                token TEXT PRIMARY KEY,
+                user_id TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
             CREATE TABLE IF NOT EXISTS sessions (
                 id TEXT PRIMARY KEY,
                 created_at TEXT NOT NULL
@@ -39,6 +54,12 @@ def init_db() -> None:
             );
             """
         )
+        # Migrate: add user_id column to sessions if it doesn't exist yet
+        try:
+            conn.execute("ALTER TABLE sessions ADD COLUMN user_id TEXT")
+            conn.commit()
+        except Exception:
+            pass
 
 
 def fetch_all(query: str, params: Optional[Iterable] = None) -> list[sqlite3.Row]:
