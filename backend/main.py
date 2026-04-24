@@ -1,25 +1,44 @@
 import os
 import re
+import secrets
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from typing import Optional
 from uuid import uuid4
 
+from contextlib import asynccontextmanager
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 import google.generativeai as genai
 from google.api_core.exceptions import ResourceExhausted
+import bcrypt as _bcrypt_lib
 
 from backend.db import execute, fetch_all, init_db
 from backend.retrieval import retrieve
-from backend.schemas import ChatRequest, ChatResponse, FeedbackRequest, MessageItem
+from backend.schemas import (
+    AuthResponse,
+    ChatRequest,
+    ChatResponse,
+    FeedbackRequest,
+    LoginRequest,
+    MessageItem,
+    RegisterRequest,
+    SessionSummary,
+)
 
 CONVERSATION_HISTORY_LIMIT = 10  # last 5 exchanges (10 messages)
+TOKEN_TTL_DAYS = 30
 
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(dotenv_path=ENV_PATH)
 
-app = FastAPI(title="Medical Growth Mindset Language Tutor")
+@asynccontextmanager
+async def _lifespan(_: FastAPI):
+    init_db()
+    yield
+
+app = FastAPI(title="Medical Growth Mindset Language Tutor", lifespan=_lifespan)
 origins_env = os.getenv("FRONTEND_ORIGIN", "")
 if origins_env:
     allow_origins = [origin.strip() for origin in origins_env.split(",") if origin.strip()]
@@ -29,9 +48,15 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins,
     allow_credentials=True,
-    allow_methods=["*"] ,
+    allow_methods=["*"],
     allow_headers=["*"],
 )
+
+def _hash_password(plain: str) -> str:
+    return _bcrypt_lib.hashpw(plain.encode(), _bcrypt_lib.gensalt()).decode()
+
+def _verify_password(plain: str, hashed: str) -> bool:
+    return _bcrypt_lib.checkpw(plain.encode(), hashed.encode())
 
 SYSTEM_PROMPT = """
 You are a Medical Growth Mindset Language Tutor.
@@ -86,13 +111,11 @@ def _get_conversation_history(session_id: str, exclude_id: str) -> list[dict]:
         "SELECT role, content, created_at FROM messages WHERE session_id = ? AND id != ? ORDER BY created_at ASC",
         [session_id, exclude_id],
     )
-    # Keep only the last CONVERSATION_HISTORY_LIMIT messages
     rows = rows[-CONVERSATION_HISTORY_LIMIT:]
     history = [
         {"role": "model" if row["role"] == "assistant" else "user", "parts": [row["content"]]}
         for row in rows
     ]
-    # Must start with user and end with model (complete exchanges only)
     while history and history[0]["role"] != "user":
         history.pop(0)
     while history and history[-1]["role"] != "model":
@@ -107,23 +130,151 @@ def _get_client() -> None:
     genai.configure(api_key=api_key)
 
 
-@app.on_event("startup")
-def _startup() -> None:
-    init_db()
+_RESERVED_USERNAMES = {'admin', 'root', 'system', 'moderator', 'support', 'help'}
 
+def _validate_registration(username: str, password: str) -> str | None:
+    if not re.match(r'^[a-zA-Z0-9][a-zA-Z0-9_-]*$', username):
+        return "Username must start with a letter or number and contain only letters, numbers, _ or -"
+    if username.lower() in _RESERVED_USERNAMES:
+        return "Username is reserved"
+    if not re.search(r'[A-Z]', password):
+        return "Password must contain at least one uppercase letter"
+    if not re.search(r'[a-z]', password):
+        return "Password must contain at least one lowercase letter"
+    if not re.search(r'[0-9]', password):
+        return "Password must contain at least one number"
+    if not re.search(r'[^a-zA-Z0-9\s]', password):
+        return "Password must contain at least one special character"
+    if re.search(r'\s', password):
+        return "Password must not contain spaces"
+    if password.lower() == username.lower():
+        return "Password must not match your username"
+    return None
+
+
+def _get_user_from_token(authorization: Optional[str]) -> Optional[dict]:
+    """Returns {user_id, username} if the Bearer token is valid and not expired."""
+    if not authorization or not authorization.startswith("Bearer "):
+        return None
+    token = authorization[7:]
+    rows = fetch_all(
+        "SELECT t.user_id, u.username FROM auth_tokens t JOIN users u ON u.id = t.user_id "
+        "WHERE t.token = ? AND t.expires_at > ?",
+        [token, _now()],
+    )
+    return dict(rows[0]) if rows else None
+
+
+# ── Auth endpoints ──────────────────────────────────────────────────────────
+
+@app.post("/register", response_model=AuthResponse)
+def register(payload: RegisterRequest) -> AuthResponse:
+    err = _validate_registration(payload.username, payload.password)
+    if err:
+        raise HTTPException(status_code=422, detail=err)
+    existing = fetch_all("SELECT id FROM users WHERE username = ?", [payload.username])
+    if existing:
+        raise HTTPException(status_code=409, detail="Username already taken")
+    user_id = str(uuid4())
+    password_hash = _hash_password(payload.password)
+    execute(
+        "INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)",
+        [user_id, payload.username, password_hash, _now()],
+    )
+    token = secrets.token_hex(32)
+    expires_at = (datetime.now(timezone.utc) + timedelta(days=TOKEN_TTL_DAYS)).isoformat()
+    execute(
+        "INSERT INTO auth_tokens (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
+        [token, user_id, _now(), expires_at],
+    )
+    return AuthResponse(token=token, username=payload.username, user_id=user_id)
+
+
+@app.post("/login", response_model=AuthResponse)
+def login(payload: LoginRequest) -> AuthResponse:
+    rows = fetch_all(
+        "SELECT id, username, password_hash FROM users WHERE username = ?",
+        [payload.username],
+    )
+    if not rows or not _verify_password(payload.password, rows[0]["password_hash"]):
+        raise HTTPException(status_code=401, detail="Invalid username or password")
+    user = rows[0]
+    token = secrets.token_hex(32)
+    expires_at = (datetime.now(timezone.utc) + timedelta(days=TOKEN_TTL_DAYS)).isoformat()
+    execute(
+        "INSERT INTO auth_tokens (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
+        [token, user["id"], _now(), expires_at],
+    )
+    return AuthResponse(token=token, username=user["username"], user_id=user["id"])
+
+
+@app.post("/logout")
+def logout(authorization: Optional[str] = Header(default=None)) -> dict:
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization[7:]
+        execute("DELETE FROM auth_tokens WHERE token = ?", [token])
+    return {"status": "ok"}
+
+
+@app.get("/me")
+def me(authorization: Optional[str] = Header(default=None)) -> dict:
+    user = _get_user_from_token(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    return user
+
+
+@app.get("/sessions", response_model=list[SessionSummary])
+def user_sessions(authorization: Optional[str] = Header(default=None)) -> list[SessionSummary]:
+    user = _get_user_from_token(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    rows = fetch_all(
+        """
+        SELECT s.id, s.created_at,
+               (SELECT content FROM messages
+                WHERE session_id = s.id AND role = 'user'
+                ORDER BY created_at ASC LIMIT 1) as preview
+        FROM sessions s
+        WHERE s.user_id = ?
+        ORDER BY s.created_at DESC
+        """,
+        [user["user_id"]],
+    )
+    result = []
+    for r in rows:
+        raw = r["preview"] or "Session"
+        preview = raw[:55] + "…" if len(raw) > 55 else raw
+        result.append(SessionSummary(id=r["id"], preview=preview, created_at=r["created_at"]))
+    return result
+
+
+# ── Chat & messages ─────────────────────────────────────────────────────────
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(payload: ChatRequest) -> ChatResponse:
+def chat(
+    payload: ChatRequest,
+    authorization: Optional[str] = Header(default=None),
+) -> ChatResponse:
     session_id = payload.session_id
     user_message = payload.message.strip()
     if not user_message:
         raise HTTPException(status_code=400, detail="Message cannot be empty")
 
-    # Store session and user message
+    user_data = _get_user_from_token(authorization)
+    user_id = user_data["user_id"] if user_data else None
+
     execute(
-        "INSERT OR IGNORE INTO sessions (id, created_at) VALUES (?, ?)",
-        [session_id, _now()],
+        "INSERT OR IGNORE INTO sessions (id, created_at, user_id) VALUES (?, ?, ?)",
+        [session_id, _now(), user_id],
     )
+    # Claim the session for the user if they just logged in mid-session
+    if user_id:
+        execute(
+            "UPDATE sessions SET user_id = ? WHERE id = ? AND user_id IS NULL",
+            [user_id, session_id],
+        )
+
     user_message_id = str(uuid4())
     execute(
         "INSERT INTO messages (id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)",
@@ -132,10 +283,9 @@ def chat(payload: ChatRequest) -> ChatResponse:
 
     if _is_medical_advice_request(user_message):
         reply = (
-            "I can’t help with medical advice, but I can help you practice supportive or growth-oriented language around this situation. "
-            "If you'd like, share the context and I’ll suggest communication-focused phrasing."
+            "I can't help with medical advice, but I can help you practice supportive or growth-oriented language around this situation. "
+            "If you'd like, share the context and I'll suggest communication-focused phrasing."
         )
-        # Normalize blank lines (collapse multiple blank/whitespace-only lines into a single blank line)
         reply = re.sub(r'(\r?\n\s*){2,}', '\n\n', reply).strip()
         assistant_id = str(uuid4())
         execute(
@@ -149,7 +299,7 @@ def chat(payload: ChatRequest) -> ChatResponse:
     used_sources = len(docs) > 0
 
     user_prompt = user_message
-    if used_sources: 
+    if used_sources:
         user_prompt = (
             "Use the following sources when helpful. If you cite sources, use only the topic name (no file names or page numbers).\n\n"
             f"{sources_block}\n\nUser request: {user_message}"
@@ -178,7 +328,6 @@ def chat(payload: ChatRequest) -> ChatResponse:
                 "Please wait a minute and try again."
             ),
         )
-    # Normalize blank lines (collapse multiple blank/whitespace-only lines into a single blank line)
     reply = re.sub(r'(\r?\n\s*){2,}', '\n\n', (response.text or "")).strip()
 
     assistant_id = str(uuid4())
