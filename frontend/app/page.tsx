@@ -605,7 +605,7 @@ export default function HomePage() {
     <div className="app-layout">
       <aside className={`sidebar${sidebarOpen ? '' : ' sidebar-closed'}`}>
         <div className="sidebar-header">
-          <span className="sidebar-brand">Medical GML Tutor</span>
+          <span className="sidebar-brand">MedEd Feedback Mentor</span>
           {isAuthenticated && (
             <button className="new-session-btn" onClick={handleNewSession}>
               + New session
