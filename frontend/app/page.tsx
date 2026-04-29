@@ -197,6 +197,7 @@ function AuthForm({
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [usernameTouched, setUsernameTouched] = useState(false);
   const [passwordTouched, setPasswordTouched] = useState(false);
   const [error, setError] = useState('');
@@ -304,15 +305,26 @@ function AuthForm({
                 {mode === 'register' && <HelpTooltip lines={passwordRuleLabels} />}
               </span>
             </label>
-            <input
-              id="auth-password"
-              className="auth-input"
-              type="password"
-              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-              value={password}
-              onChange={(e) => { setPassword(e.target.value); setPasswordTouched(true); }}
-              disabled={loading}
-            />
+            <div className="auth-password-wrapper">
+              <input
+                id="auth-password"
+                className="auth-input"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                value={password}
+                onChange={(e) => { setPassword(e.target.value); setPasswordTouched(true); }}
+                disabled={loading}
+              />
+              <button
+                type="button"
+                className="auth-password-toggle"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                tabIndex={-1}
+              >
+                {showPassword ? '🙈' : '👁️'}
+              </button>
+            </div>
             {mode === 'register' && passwordTouched && (
               <ValidationChecklist checks={passwordChecks} />
             )}
@@ -346,6 +358,10 @@ export default function HomePage() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const isNewSession = useRef(true);
+
+  useEffect(() => {
+    if (window.innerWidth < 768) setSidebarOpen(false);
+  }, []);
 
   // On mount: restore theme and check for stored token
   useEffect(() => {
@@ -603,6 +619,9 @@ export default function HomePage() {
 
   return (
     <div className="app-layout">
+      {sidebarOpen && (
+        <div className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} />
+      )}
       <aside className={`sidebar${sidebarOpen ? '' : ' sidebar-closed'}`}>
         <div className="sidebar-header">
           <span className="sidebar-brand">MedEd Feedback Mentor</span>
