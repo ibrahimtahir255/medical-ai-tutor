@@ -5,6 +5,9 @@ A tutor-style chatbot for healthcare learners to practice growth-mindset languag
 ### User Manual
 https://drive.google.com/file/d/1uJr-CW6Ro3g9UTmiqKzvtl-g2_fily-r/view?usp=sharing
 
+### Tech Manual
+https://docs.google.com/document/d/1V_8biMuytVgCJL7LNF4ZN4Yre1t0FVON_Tiwx_Rulus/edit?tab=t.0#heading=h.xeajb7k7teh4
+
 ## Structure
 - `backend/` FastAPI service with SQLite, ChromaDB retrieval, and Gemini LLM calls
 - `frontend/` Next.js UI
