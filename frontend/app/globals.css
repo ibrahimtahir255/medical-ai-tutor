@@ -40,11 +40,36 @@ body {
   overflow: hidden;
 }
 
+/* ── Page transition ── */
+
+.page-transition {
+  height: 100%;
+  animation: page-fade-in 260ms ease-out both;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
 /* ── App shell ── */
 
 .app-layout {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   background: var(--bg);
 }
 
@@ -1048,7 +1073,12 @@ html.theme-dark .logout-btn:hover {
   }
 
   .input-area {
-    padding: 12px 14px;
+    padding: 10px 14px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .input-area textarea {
+    font-size: 16px;
   }
 }
 
