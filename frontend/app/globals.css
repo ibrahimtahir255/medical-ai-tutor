@@ -288,6 +288,7 @@ html.theme-dark .toggle-sidebar-btn:hover {
 .messages-thread {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 24px 0 8px;
   display: flex;
   flex-direction: column;
@@ -1047,6 +1048,14 @@ html.theme-dark .logout-btn:hover {
 /* ── Responsive ── */
 
 @media (max-width: 768px) {
+  html,
+  body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
   .sidebar {
     position: fixed;
     top: 0;

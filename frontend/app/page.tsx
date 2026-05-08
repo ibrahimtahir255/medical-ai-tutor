@@ -412,7 +412,11 @@ export default function HomePage() {
   }, [isDarkMode]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const end = messagesEndRef.current;
+    const container = end?.parentElement;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
   }, [messages, loading]);
 
   async function initAuthSession(user: AuthUser) {
@@ -518,6 +522,10 @@ export default function HomePage() {
     if (!input.trim() || loading || !sessionId) return;
     const text = input.trim();
     setInput('');
+
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
 
     // Anonymous: track sessions in localStorage
     if (authMode === 'anonymous' && isNewSession.current) {
